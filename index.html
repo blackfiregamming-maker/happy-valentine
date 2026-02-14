@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+/* ---------------- GLOBAL STYLES ---------------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff;
+  background: linear-gradient(-45deg,#ff9ec4,#ff4f81,#ff6fa5,#ffc3e6);
+  background-size:400% 400%;
+  animation:gradientMove 10s ease infinite;
+  text-align:center;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+section{
+  padding:80px 20px;
+}
+
+h1,h2{
+  margin-bottom:20px;
+  text-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+/* ---------------- BUTTON STYLE ---------------- */
+.btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4f81;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(255,255,255,0.5);
+  margin:10px;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px white;
+}
+
+/* ---------------- FLOATING HEARTS ---------------- */
+.heart{
+  position:fixed;
+  width:20px;
+  height:20px;
+  background:#fff;
+  transform:rotate(45deg);
+  animation:float 8s linear infinite;
+  opacity:0.7;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#fff;
+  border-radius:50%;
+}
+
+.heart::before{
+  top:-10px;
+  left:0;
+}
+
+.heart::after{
+  left:-10px;
+  top:0;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(45deg);}
+  100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* ---------------- HIDDEN CONTENT ---------------- */
+.hidden{
+  display:none;
+  animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* ---------------- ENVELOPES ---------------- */
+.envelope{
+  width:120px;
+  height:80px;
+  background:#fff;
+  margin:20px;
+  display:inline-block;
+  position:relative;
+  cursor:pointer;
+  border-radius:10px;
+  transition:0.5s;
+}
+
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:60px solid transparent;
+  border-right:60px solid transparent;
+  border-bottom:40px solid #ff4f81;
+}
+
+.envelope:hover{
+  transform:scale(1.1);
+}
+
+/* ---------------- MODAL ---------------- */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s;
+}
+
+.modal.active{
+  visibility:visible;
+  opacity:1;
+}
+
+.modal-content{
+  background:white;
+  color:#ff4f81;
+  padding:30px;
+  border-radius:20px;
+  max-width:300px;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* ---------------- FLIP CARDS ---------------- */
+.card{
+  width:150px;
+  height:200px;
+  perspective:1000px;
+  display:inline-block;
+  margin:20px;
+}
+
+.card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition:transform 0.8s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .card-inner{
+  transform:rotateY(180deg);
+}
+
+.card-front,.card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+}
+
+.card-front{
+  background:white;
+  color:#ff4f81;
+}
+
+.card-back{
+  background:#ff4f81;
+  transform:rotateY(180deg);
+}
+
+/* ---------------- FULLSCREEN MESSAGE ---------------- */
+.fullscreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(45deg,#ff4f81,#ff9ec4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  visibility:hidden;
+  opacity:0;
+  transition:0.5s;
+}
+
+.fullscreen.show{
+  visibility:visible;
+  opacity:1;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:600px){
+  h1{font-size:1.8rem;}
+  .card{width:120px;height:160px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<20;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- Welcome Section -->
+<section>
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <p>You make my world brighter every single day ✨</p>
+  <button class="btn" onclick="showSurprise()">Click for a Surprise</button>
+</section>
+
+<div id="surpriseContent" class="hidden">
+
+<!-- Love Letters -->
+<section>
+  <h2>Hidden Love Letters 💌</h2>
+  <div class="envelope" onclick="openModal('Meri kuchupuchu')"></div>
+  <div class="envelope" onclick="openModal('Meri pyarii Wifee ✨')"></div>
+  <div class="envelope" onclick="openModal('My heart beats only for you ❤️')"></div>
+</section>
+
+<!-- Flip Cards -->
+<section>
+  <h2>Reminder card 💖</h2>
+  <div class="card" onclick="flipCard(this)">
+    <div class="card-inner">
+      <div class="card-front">Click Me 💌</div>
+      <div class="card-back">Still 21 love you remaining 😊</div>
+    </div>
+  </div>
+
+  <div class="card" onclick="flipCard(this)">
+    <div class="card-inner">
+      <div class="card-front">Click Me 💌</div>
+      <div class="card-back">Still 1042 muwwaahhh remaining 🎶</div>
+    </div>
+  </div>
+</section>
+
+<!-- Valentine Question -->
+<section>
+  <h2>Will You Be My Valentine? 💘</h2>
+  <button class="btn" onclick="sayYes()">Yes ❤️</button>
+  <button class="btn" id="noBtn" onclick="moveNo()">No 😢</button>
+</section>
+
+<!-- Love Counter -->
+<section>
+  <h2>Love Counter 💞</h2>
+  <button class="btn" onclick="startCounter()">See How Much I Love You</button>
+  <h2 id="counter"></h2>
+</section>
+
+<button id="secretBtn" class="btn hidden" onclick="showFinal()">Secret Surprise 🎁</button>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalText"></div>
+</div>
+
+<!-- Fullscreen -->
+<div class="fullscreen" id="finalMessage">
+ I Love Youu Forever & Always ❤️✨
+</div>
+
+<script>
+
+/* Reveal Content */
+function showSurprise(){
+  document.getElementById("surpriseContent").classList.remove("hidden");
+}
+
+/* Modal */
+function openModal(text){
+  document.getElementById("modalText").innerText=text;
+  document.getElementById("modal").classList.add("active");
+}
+
+document.getElementById("modal").onclick=function(){
+  this.classList.remove("active");
+}
+
+/* Flip Card */
+function flipCard(card){
+  card.classList.toggle("flip");
+}
+
+/* Move No Button */
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"vw";
+  btn.style.top=Math.random()*80+"vh";
+}
+
+/* Yes Button */
+function sayYes(){
+  alert("Yay!!! You just made my heart explode with happiness ❤️✨");
+  document.getElementById("secretBtn").classList.remove("hidden");
+}
+
+/* Counter */
+function startCounter(){
+  let count=0;
+  let counter=document.getElementById("counter");
+  let interval=setInterval(()=>{
+    count+=Math.floor(Math.random()*1000);
+    counter.innerText=count+" ❤️";
+    if(count>100000){
+      clearInterval(interval);
+      counter.innerText="Infinite Love ♾️❤️";
+      document.getElementById("secretBtn").classList.remove("hidden");
+    }
+  },100);
+}
+
+/* Final Screen */
+function showFinal(){
+  document.getElementById("finalMessage").classList.add("show");
+}
+
+</script>
+
+</body>
+</html>
